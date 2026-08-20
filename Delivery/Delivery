@@ -1,0 +1,80 @@
+package Delivery;
+
+import Restaurant.Restaurant;
+import Restaurant.Order;
+
+public class Delivery {
+
+    public static void main(String[] args) {
+
+        System.out.println("========================================");
+        System.out.println("RESTAURANT FOOD ORDER SYSTEM");
+        System.out.println("========================================");
+
+        // Store restaurant details separately
+        int restId = 101;
+        String name = "RKode Restaurant";
+        String address = "Chennai";
+
+        String food1 = "Pizza";
+        String food2 = "Burger";
+        String food3 = "Pasta";
+
+        int price1 = 250;
+        int price2 = 150;
+        int price3 = 200;
+
+        // Create Restaurant object
+        Restaurant restaurant = new Restaurant(
+            restId, name, address,
+            food1, food2, food3,
+            price1, price2, price3
+        );
+
+        // Display restaurant details
+        restaurant.displayRestaurantDetails();
+
+
+        // STEP 15 - Store order details separately
+        int orderId = 5001;
+        String customerName = "Arun";
+        String foodName = "Pizza";
+        int quantity = 2;
+        int unitPrice = 250;
+
+        // Create Order object
+        Order order = new Order(
+            orderId, customerName, foodName,
+            quantity, unitPrice
+        );
+
+
+        // STEP 16 - Calculate and display order
+        order.calculateOrderAmount();
+        order.displayOrderDetails();
+
+
+        // STEP 17 - Demonstrate Encapsulation
+
+        // We cannot access restId directly because it is private
+        // restaurant.restId;  // This will give a compiler error
+
+        // Accessing restId using public getter
+        System.out.println("Restaurant ID using getter : "
+                           + restaurant.getRestId());
+
+
+        // STEP 18 - Demonstrate Setter
+
+        // Change restaurant name using setter
+        restaurant.setName("RKode Food Corner");
+
+        // Display restaurant details after changing name
+        System.out.println("After changing restaurant name:");
+
+        restaurant.displayRestaurantDetails();
+
+
+        System.out.println("========================================");
+    }
+}
